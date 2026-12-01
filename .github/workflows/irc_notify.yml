@@ -13,7 +13,9 @@ on:
 jobs:
   irc_notify:
     runs-on: ubuntu-latest
-    #if: github.repository == 'MapServer/MapServer-documentation'
+    if: ${{ !github.event.repository.private }}
+    continue-on-error: true
+    timeout-minutes: 5
     steps:
       - name: irc push
         uses: rectalogic/notify-irc@v2
@@ -44,3 +46,6 @@ jobs:
           nickname: mapserverdocs-github-notifier
           message: |
             ${{ github.actor }} tagged ${{ github.repository }} ${{ github.event.ref }}
+      - name: Report IRC failure
+        if: failure()
+        run: echo "::warning::IRC notification to #mapserver failed"
