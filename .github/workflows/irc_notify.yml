@@ -1,4 +1,4 @@
-# send build notifications to the #mapserver-docs IRC channel
+# send build notifications to the #mapserverdocs IRC channel
 # homepage: https://github.com/marketplace/actions/notify-irc
 
 name: "IRC Push Notification"
@@ -16,31 +16,44 @@ jobs:
     #if: github.repository == 'MapServer/MapServer-documentation'
     steps:
       - name: irc push
-        uses: rectalogic/notify-irc@v2
+        uses: rectalogic/notify-irc@768ca068754bd0a8e2d682c111c858679f790560 # v2
         if: github.event_name == 'push'
         with:
           channel: "#mapserverdocs"
           server: "irc.libera.chat"
+          port: 6697
+          tls: true
+          notice: true
           nickname: mapserverdocs-github-notifier
           message: |
             ${{ github.actor }} pushed ${{ github.event.ref }} ${{ github.event.compare }}
-            ${{ join(github.event.commits.*.message) }}
+            ${{ github.event.commits[0].message }}
       - name: irc pull request
-        uses: rectalogic/notify-irc@v2
+        uses: rectalogic/notify-irc@768ca068754bd0a8e2d682c111c858679f790560 # v2
         if: github.event_name == 'pull_request'
         with:
           channel: "#mapserverdocs"
           server: "irc.libera.chat"
+          port: 6697
+          tls: true
+          notice: true
           nickname: mapserverdocs-github-notifier
           message: |
             ${{ github.actor }} opened PR ${{ github.event.pull_request.html_url }}
             ${{ github.event.pull_request.title }}
       - name: irc tag created
-        uses: rectalogic/notify-irc@v2
+        uses: rectalogic/notify-irc@768ca068754bd0a8e2d682c111c858679f790560 # v2
         if: github.event_name == 'create' && github.event.ref_type == 'tag'
         with:
           channel: "#mapserverdocs"
           server: "irc.libera.chat"
+          port: 6697
+          tls: true
+          notice: true
           nickname: mapserverdocs-github-notifier
           message: |
             ${{ github.actor }} tagged ${{ github.repository }} ${{ github.event.ref }}
+      - name: Report IRC failure
+        if: failure()
+        run: |
+          echo "::warning::IRC notification to #mapserverdocs failed"
