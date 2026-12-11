@@ -1,3 +1,27 @@
+**2026-12-11 - MapServer 8.6.7 is released**
+
+.. important::  
+   Security release available
+
+The security release of MapServer 8.6.7 has been issued in order to fix
+six vulnerabilities. See the :ref:`changelog <changelog-8-6-7>` 
+for the list of changes. 
+You may also review the security advisories for this release:
+
+1. Critical: `SQL injection via PropertyIsLike literal in MSSQL driver <https://github.com/MapServer/MapServer/security/advisories/GHSA-5w5w-2385-fggq>`__ advisory
+2. High: `WCS GetCoverage TIME filter SQL injection <https://github.com/MapServer/MapServer/security/advisories/GHSA-qw8v-q578-hwx5>`__ advisory
+3. High: `MSSQL SQL injection <https://github.com/MapServer/MapServer/security/advisories/GHSA-r94g-g65w-vjxr>`__ advisory
+4. Critical: `SQL injection in OGR, MSSQL 2008, and Oracle Spatial filter via OGC API Features and itemquery <https://github.com/MapServer/MapServer/security/advisories/GHSA-4jrx-3wx7-6pm4>`__ advisory
+5. High: `PostGIS itemquery SQL Injection <https://github.com/MapServer/MapServer/security/advisories/GHSA-rmjj-g3j8-p473>`__ advisory
+6. Moderate: `OGR SQL injection <https://github.com/MapServer/MapServer/security/advisories/GHSA-7j2h-58cc-4c74>`__ advisory
+
+You may also review MapServer's `Security Policy <https://github.com/MapServer/MapServer/blob/main/SECURITY.md>`__.
+As security for the 7.6 branch has ended, and branches 8.4, 8.2 & 8.0 are not supported, 
+all users are strongly encouraged to upgrade to the MapServer 8.6.7 release (see the 
+:ref:`Migration Guide <migration>`).
+
+Head to :ref:`download` to obtain a copy.
+
 **2026-09-06 - MapServer 8.6.6 is released**
 
 .. important::  
